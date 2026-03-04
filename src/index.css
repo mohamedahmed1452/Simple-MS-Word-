@@ -1,0 +1,4 @@
+@import "tailwindcss";
+.ql-container.ql-snow {
+    border: none !important;
+}
