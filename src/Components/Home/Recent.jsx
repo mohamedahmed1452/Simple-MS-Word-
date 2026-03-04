@@ -8,6 +8,12 @@ const Recent = () => {
   const documents = useSelector((state) => state.document);
   const [showModal, setShowModal] = useState(false);
 
+  const sortedDocuments = [...documents].sort((a, b) => {
+    const dateA = a.updated_at ? new Date(a.updated_at) : new Date(a.id);
+    const dateB = b.updated_at ? new Date(b.updated_at) : new Date(b.id);
+    return dateB - dateA;
+  });
+
   return (
     <section className="w-full mt-10">
       <h2 className="text-xl font-semibold border-b text-gray-800">Recent</h2>
@@ -21,7 +27,7 @@ const Recent = () => {
         </button>
       </div>
       <div className="flex flex-col w-full gap-2 items-top">
-        {documents.map((doc) => (
+        {sortedDocuments.map((doc) => (
           <RecentCard key={doc.id} doc={doc} />
         ))}
       </div>
